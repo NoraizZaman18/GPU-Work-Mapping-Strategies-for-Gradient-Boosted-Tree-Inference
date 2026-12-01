@@ -5,10 +5,10 @@ Course: Parallel and Distributed Computing (PDC), University of Lahore
 Section: D, Project: Health Analytics I
 Group ID: <D-XX>
 
-Member	SAP ID </b>
-Wahad Ahmed	7014 </b>
-Noraiz Zaman	7014 </b>
-Al Abad Adil 70148954
+Member	SAP ID 
+1. Wahad Ahmed	7014 
+2. Noraiz Zaman	7014 
+3. Al Abad Adil 70148954
 1. Overview
 
 This project studies how the way work is assigned to GPU threads affects the speed of gradient-boosted decision tree (GBDT) inference. Three popular models (XGBoost, LightGBM and CatBoost) are trained on a health dataset, their trees are exported to a common flat format, and prediction is re-implemented as custom CUDA kernels written in PyCUDA. Three work-mapping strategies are benchmarked on a Colab Tesla T4 GPU, and kernel time is measured across thread-block sizes and batch sizes.
