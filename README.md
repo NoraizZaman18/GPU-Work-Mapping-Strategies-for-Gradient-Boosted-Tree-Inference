@@ -5,9 +5,9 @@ Course: Parallel and Distributed Computing (PDC), University of Lahore
 Section: D, Project: Health Analytics I
 Group ID: <D-XX>
 
-Member	SAP ID
-Wahad Ahmed	7014
-Noraiz Zaman	7014
+Member	SAP ID </b>
+Wahad Ahmed	7014 </b>
+Noraiz Zaman	7014 </b>
 Al Abad Adil 70148954
 1. Overview
 
