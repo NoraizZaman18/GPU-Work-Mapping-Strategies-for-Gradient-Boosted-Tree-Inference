@@ -6,12 +6,11 @@ Section: D, Project: Health Analytics I
 Group ID: <D-XX>
 
 Members	        SAP ID 
-1. Wahad Ahmed	7014 
-2. Noraiz Zaman	7014 
-3. Al Abad Adil 70148954
+> Wahad Ahmed	7014 
+> Noraiz Zaman	7014 
+> Al Abad Adil 70148954
    
-1. Overview
-
+1. Overview: 
 This project studies how the way work is assigned to GPU threads affects the speed of gradient-boosted decision tree (GBDT) inference. Three popular models (XGBoost, LightGBM and CatBoost) are trained on a health dataset, their trees are exported to a common flat format, and prediction is re-implemented as custom CUDA kernels written in PyCUDA. Three work-mapping strategies are benchmarked on a Colab Tesla T4 GPU, and kernel time is measured across thread-block sizes and batch sizes.
 
 2. Why this is a parallel computing problem
@@ -23,15 +22,15 @@ Trees are independent of each other.
 
 That makes it a natural fit for the GPU's SIMT model. The open question is how to map rows and trees onto threads, which is what this project measures.
 
-3. Strategies compared
+3. Strategies compared:
 #	Strategy	Mapping	Combining results	Trade-off
-1	Thread per row	1 thread walks all 100 trees of one row	Plain sum in a register	Simple, no atomics, but too few threads at small batches
-2	Thread per (row, tree)	1 thread walks one tree of one row (100x more threads)	atomicAdd into the row's total	Fills the GPU at small batches, but suffers atomic contention
-3	Warp per row	The 32 threads of a warp split the trees of one row	Warp shuffle reduction (__shfl_down_sync)	Fine-grained without atomics, but adds reduction cost
+1.	Thread per row	1 thread walks all 100 trees of one row	Plain sum in a register	Simple, no atomics, but too few threads at small batches
+2.	Thread per (row, tree)	1 thread walks one tree of one row (100x more threads)	atomicAdd into the row's total	Fills the GPU at small batches, but suffers atomic contention
+3.	Warp per row	The 32 threads of a warp split the trees of one row	Warp shuffle reduction (__shfl_down_sync)	Fine-grained without atomics, but adds reduction cost
 
 Key idea: small batches cannot fill the GPU with one thread per row, so finer-grained mappings can win. At large batches the simple mapping often wins because it needs no atomics and no reduction.
 
-4. Experimental setup
+4. Experimental setup:
 Item	Value
 Hardware	NVIDIA Tesla T4 (Google Colab), 40 streaming multiprocessors, warp size 32
 Models	XGBoost, LightGBM, CatBoost
@@ -43,7 +42,7 @@ Threads per block	32, 64, 128, 256, 512, 1024
 Repeats	5 per configuration
 Timed region	Kernel only (host-to-device transfer excluded)
 Correctness check	GPU outputs compared to library predictions (tolerance 1e-3)
-5. Pipeline
+5. Pipeline:
 Hardware check: confirms a Tesla T4 is attached.
 Install: pycuda and catboost.
 Teacher-provided kit: data loading, frozen training, tree export, CUDA kernels, benchmarking, graphing.
@@ -56,7 +55,7 @@ GPU experiment: all strategies, block sizes and batches.
 Graphs and results summary.
 Written findings.
 Run verification log.
-6. Dataset and cleaning
+6. Dataset and cleaning:
 Dataset: <dataset name and source>
 Target: converted to binary 0/1 by the fixed rule <rule from dataset sheet>
 Size before cleaning: <rows> x <columns>; after cleaning: <rows> x <columns>
@@ -75,7 +74,7 @@ Drop constant columns	They can never split a tree
 
 The target column is never modified or used to build features. No rows are dropped.
 
-7. Results
+7. Results:
 
 Fill this section from your own run. Do not copy numbers from anywhere else.
 
