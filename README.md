@@ -1,0 +1,2 @@
+# GPU-Work-Mapping-Strategies-for-Gradient-Boosted-Tree-Inference
+This project studies how the way work is assigned to GPU threads affects the speed of gradient-boosted decision tree (GBDT) inference. Three popular models (XGBoost, LightGBM and CatBoost) are trained on a health dataset, their trees are exported to a common flat format, and prediction is re-implemented as custom CUDA kernels written in PyCUDA. 
